@@ -219,6 +219,7 @@ skyfall act --tasks-file tasks.txt --json # one warm model for a batch
 skyfall bench everyday [--json] [--out PATH]
 skyfall bench speed --runs N --seed 1
 skyfall bench tasks [--split dev|test|heldout|fresh] [--only ID] [--after-another] [--verbose] [--out PATH]
+skyfall bench pointing [--set NAME] [--model PATH] [--label NAME] [--verbose] [--out PATH]
 ```
 
 ## Decision cascade
@@ -524,6 +525,11 @@ Measurement only, preview mode, fixture AX trees under `bench/`:
   `timeout`. `--verbose` prints the steps and model calls of each failure.
   The apps are simplified models of the real ones: use the results to compare
   versions, not as a success rate on a real Mac.
+- **`skyfall bench pointing`** asks the model to point at 341 controls on
+  screenshots and counts the points that land on them. The screenshots come
+  from four public datasets (`scripts/fetch_pointing.py`);
+  [bench/pointing/README.md](bench/pointing/README.md) has the cases and the
+  limits.
 - **`scripts/bench_compare.py`** renders [bench/results/RESULTS.md](bench/results/RESULTS.md)
   from those JSONs plus the baseline's published speed JSONs (a cloud-model
   desktop agent), with the clock and scenario differences spelled out.
@@ -610,6 +616,7 @@ run only when `SKYFALL_LIVE_TESTS=1` and target `SkyfallFixtureApp`.
 | `fetch_runtime.sh` | pinned runtime dylibs → `build/runtime/` + `runtime.lock` |
 | `sign_app.sh` / `make_dmg.sh` / `notarize.sh` / `make_icon.sh` | the release chain (docs/RELEASING.md) |
 | `eval_cascade.sh` | the 17-task evaluation, one warm batch |
+| `fetch_pointing.py` | downloads the screenshots of `bench pointing` |
 | `bench_compare.py` | renders `bench/results/RESULTS.md` |
 | `make_speed_chart.py` | draws `docs/images/speed-comparison.png` from the speed JSONs |
 | `make_overview_diagram.py` | draws `docs/images/how-it-works.png`, the loop from a request to an action |
