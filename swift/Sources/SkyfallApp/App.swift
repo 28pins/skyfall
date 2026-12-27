@@ -1649,8 +1649,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: Global Esc double-tap
 
     private func installGlobalMonitor() {
-        globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
+        globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
             MainActor.assumeIsolated {
+                self?.endHoldToTalk(event)
                 // Esc. Held down it is still one press: the first may have
                 // closed the text field, and the rest must not stop the request.
                 guard event.type == .keyDown, event.keyCode == 53, !event.isARepeat else { return }
@@ -1659,13 +1660,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         // Local monitor for when one of Skyfall's own windows is key (settings,
         // typed-request field, history).
-        localMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+        localMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
             let consumed = MainActor.assumeIsolated { () -> Bool in
+                self?.endHoldToTalk(event)
                 guard event.type == .keyDown, event.keyCode == 53, !event.isARepeat else { return false }
                 return self?.handleEscapeKey(modifiers: event.modifierFlags) ?? false
             }
             return consumed ? nil : event
         }
+    }
+
+    /// Letting go of Option ends hold-to-talk too: the hot key reports its
+    /// release only when Space comes up.
+    private func endHoldToTalk(_ event: NSEvent) {
+        guard settings.holdToTalk, event.type == .flagsChanged, !event.modifierFlags.contains(.option) else { return }
+        (driver as? RealSession)?.setHoldToTalkPressed(false)
     }
 
     /// Global stop hotkey (⇧⌘Esc), Esc during a request that may act,
