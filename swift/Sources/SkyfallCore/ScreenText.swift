@@ -58,7 +58,7 @@ private let textReader = ImpatientRunner()
 /// Every line of text on the image; empty when it cannot be read in time. That
 /// takes some 50 ms, but macOS prepares its text model on the very first use,
 /// for as long as 25 s. The vision model answers meanwhile.
-public func readScreenText(_ path: URL, limitMs: Int = 1000) -> [ScreenLine] {
+public func readScreenText(_ path: URL, limitMs: Int = 400) -> [ScreenLine] {
     // Loaded here: the caller may delete the file as soon as this returns.
     guard let data = try? Data(contentsOf: path) else { return [] }
     return textReader.run(limitMs: limitMs) {
@@ -72,7 +72,7 @@ public func readScreenText(_ path: URL, limitMs: Int = 1000) -> [ScreenLine] {
 /// Every line in one part of a display, `area` from 0 to 1, with frames on the
 /// whole of it. The model's picture of a large display is too small to read;
 /// this part is taken again in full size. nil when it cannot be.
-func readScreenText(on display: DisplayGeometry, area: CGRect, limitMs: Int = 1500) -> [ScreenLine]? {
+func readScreenText(on display: DisplayGeometry, area: CGRect, limitMs: Int = 600) -> [ScreenLine]? {
     let part = area.intersection(CGRect(x: 0, y: 0, width: 1, height: 1))
     guard !part.isEmpty, let image = screenImage(display, maxWidth: SCREEN_TEXT_MAX_WIDTH, area: CGRect(
         x: part.minX * display.width, y: part.minY * display.height,
@@ -112,6 +112,15 @@ private func recognizeLines(_ image: CGImage) -> [ScreenLine] {
     }
 }
 
+/// What an icon beside a label is misread as. Any other character may be a
+/// word of its own: "不保存更改" is "don't save", "已发送邮件" is "sent mail".
+private let iconMisreadings = Set("品口日田回目囗凸凹吕呂器")
+
+private func looksLikeIcon(_ text: Substring) -> Bool {
+    guard text.count == 1, let character = text.first else { return false }
+    return iconMisreadings.contains(character) || (character.isASCII && character.isLetter)
+}
+
 /// The one line that says `phrase` and nothing else, inside `area` when given
 /// (0 to 1, like the lines). Falls back to a single leading 1-character OCR
 /// icon artifact (e.g. "品 工作台" from a sidebar icon beside the label) when
@@ -127,7 +136,7 @@ public func lineSaying(_ phrase: String, in lines: [ScreenLine], area: CGRect? =
     guard exact.isEmpty else { return nil }
     let iconPrefixed = inArea.filter { line in
         let tokens = words(line.text)
-        if tokens.count == wanted.count + 1, tokens[0].count == 1, Array(tokens.dropFirst()) == wanted {
+        if tokens.count == wanted.count + 1, looksLikeIcon(tokens[0][...]), Array(tokens.dropFirst()) == wanted {
             return true
         }
         // Vision OCR on Retina often merges a leading icon glyph directly onto
@@ -135,7 +144,7 @@ public func lineSaying(_ phrase: String, in lines: [ScreenLine], area: CGRect? =
         // avoid 2-char verb+noun collisions like "发消息" matching "消息".
         return tokens.count == 1 && wanted.count == 1
             && wanted[0].count >= 3 && !wanted[0].allSatisfy(\.isASCII)
-            && tokens[0].count == wanted[0].count + 1 && tokens[0].hasSuffix(wanted[0])
+            && tokens[0].hasSuffix(wanted[0]) && looksLikeIcon(tokens[0].dropLast(wanted[0].count))
     }
     return iconPrefixed.count == 1 ? iconPrefixed[0] : nil
 }

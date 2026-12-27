@@ -176,6 +176,13 @@ import Testing
         #expect(lineSaying("工作", in: lines) == nil)
     }
 
+    @Test("A first character that changes the meaning is no icon", arguments: [
+        ("保存更改", "不保存更改"), ("发送邮件", "已发送邮件"), ("保存更改", "不 保存更改"), ("messages", "2 messages"),
+    ])
+    func firstCharacterWithMeaning(wanted: String, text: String) {
+        #expect(lineSaying(wanted, in: [line(text, y: 0.1)]) == nil)
+    }
+
     @Test("Unspaced CJK task ranks matching CJK labels above unrelated ones")
     func cjkLabelRanking() {
         #expect(labelScore("品 工作台", taskWords: Set(words("点击工作台"))) > 0)

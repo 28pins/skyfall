@@ -32,6 +32,10 @@
   clicking it.
 - **Fix:** dragging the bar to the top of the screen while the card closes no longer cuts
   the card off; the bar moves up once the card is gone.
+- **Fix:** clicks open projects in IntelliJ IDEA and work in other apps that ignored them,
+  and a visible row of a list gets a real mouse click.
+- **Open and quit apps in Chinese:** "打开微信", "切换到 Safari", "退出微信".
+- **Fix:** Chinese labels with an icon beside them are found in apps that draw their own controls.
 
 ## 0.4.0 — 2026-12-25
 

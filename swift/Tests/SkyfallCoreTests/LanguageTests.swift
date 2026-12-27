@@ -248,6 +248,15 @@ private func click(_ label: String, for task: String = "이거 눌러줘") -> Bo
         #expect(Language.appRequest(in: "请关闭 ego lite") == AppRequest(verb: .quit, name: "ego lite"))
         #expect(Language.appRequest(in: "打开") == nil)
     }
+
+    @Test("Closing something that is no app quits nothing", arguments: ["关闭窗口", "关闭标签页", "关闭这个窗口", "關閉視窗", "关闭"])
+    func closesNoApp(task: String) {
+        let args = ActArgs(
+            task: task, treeFile: nil, image: nil, threshold: 0.9, noVision: false, shortlist: nil,
+            model: URL(fileURLWithPath: "/usr/bin/true"), litertLib: nil, dispatchDir: nil
+        )
+        #expect(instantPlan(args, elements: [], keymap: nil, frontApp: nil)?.steps.first == nil)
+    }
 }
 
 @Suite struct SpanishSafetyTests {
