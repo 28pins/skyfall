@@ -13,6 +13,9 @@ private let hasParakeet = FileManager.default.fileExists(
     atPath: SkyfallCore.repoRoot().appendingPathComponent("models/voice/sherpa-onnx").path
 )
 private let onCI = ProcessInfo.processInfo.environment["CI"] != nil
+private let hasEchoReply = FileManager.default.fileExists(
+    atPath: SkyfallCore.repoRoot().appendingPathComponent("bench/voice/echo-reply.wav").path
+)
 
 @Suite struct VoicePipelineTests {
     private var repoRoot: URL { SkyfallCore.repoRoot() }
@@ -37,7 +40,7 @@ private let onCI = ProcessInfo.processInfo.environment["CI"] != nil
 
     @Test(
         "Apple SpeechAnalyzer replay through the unified voice session returns a transcript",
-        .disabled(if: onCI, "CI runners do not have the speech assets")
+        .disabled(if: onCI || !hasEchoReply, "needs local speech assets and bench/voice/echo-reply.wav")
     )
     func appleReplay() async throws {
         let driver = RealSession(
