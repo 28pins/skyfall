@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fix:** Hold-to-talk captures Option-Space and releases the microphone when you let go,
+  without typing a space into the app you are using.
 - **"Ignore sound from this Mac" works with any microphone:** until now it did nothing with a
   USB or Bluetooth microphone chosen in Settings. Skyfall now takes most of a video or of
   its own replies out of that microphone's sound itself, on this Mac. Speak louder than the
@@ -28,6 +30,8 @@
   remitente", "Reiniciar", "Cerrar cuenta", "Reservar", "Suscribirse" and others.
 - **Fix:** "Montre-moi mon panier" points at the cart, as "Show me…" does, instead of
   clicking it.
+- **Fix:** dragging the bar to the top of the screen while the card closes no longer cuts
+  the card off; the bar moves up once the card is gone.
 
 ## 0.4.0 — 2026-12-25
 
