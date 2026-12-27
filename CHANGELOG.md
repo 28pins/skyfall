@@ -32,6 +32,7 @@
   clicking it.
 - **Fix:** dragging the bar to the top of the screen while the card closes no longer cuts
   the card off; the bar moves up once the card is gone.
+- **Fix:** a scroll goes to the window you work in, not to a small helper window of the same app.
 
 ## 0.4.0 — 2026-12-25
 
