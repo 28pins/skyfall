@@ -28,6 +28,8 @@
   remitente", "Reiniciar", "Cerrar cuenta", "Reservar", "Suscribirse" and others.
 - **Fix:** "Montre-moi mon panier" points at the cart, as "Show me…" does, instead of
   clicking it.
+- **Fix:** dragging the bar to the top of the screen while the card closes no longer cuts
+  the card off; the bar moves up once the card is gone.
 
 ## 0.4.0 — 2026-12-25
 

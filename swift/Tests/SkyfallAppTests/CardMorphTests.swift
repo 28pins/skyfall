@@ -164,6 +164,25 @@ import Testing
         #expect(abs(panels.barPanel.frame.maxY - (visible.maxY - 8)) < 0.5)
     }
 
+    @Test func aCardOpenedWhileTheBarMovesBackKeepsItsRoom() async throws {
+        _ = NSApplication.shared
+        let panels = PanelController()
+        update(panels, snapshot())
+        panels.showBar()
+        defer { panels.hideCard(); panels.hideBar() }
+        panels.dragHUD(by: NSSize(width: 0, height: panels.targetScreen.visibleFrame.height))
+        panels.showCard()
+        let withCard = panels.barPanel.frame
+        panels.hideCard()
+        try await wait { !panels.cardPanel.isVisible }
+        // The bar is on its way to the top.
+        try await wait { panels.barPanel.frame.minY > withCard.minY + 1 }
+        panels.showCard()
+        try await Task.sleep(for: .milliseconds(600))
+        #expect(abs(panels.barPanel.frame.minY - withCard.minY) < 0.5)
+        #expect(panels.cardFrame.minY >= panels.barPanel.frame.maxY)
+    }
+
     @Test func openingAgainWhileClosingKeepsThePanel() async throws {
         _ = NSApplication.shared
         let panels = PanelController()

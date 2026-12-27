@@ -463,8 +463,7 @@ final class PanelController {
     var hasCustomHUDPosition: Bool { hudOffset != nil }
 
     func resetHUDPosition() {
-        cardReleaseTask?.cancel()
-        cardReleaseTask = nil
+        stopCardRelease()
         cardReleaseStopped = false
         cardSpaceHeld = false
         hudOffset = nil
@@ -475,8 +474,7 @@ final class PanelController {
 
     func dragHUD(by delta: NSSize) {
         if cardReleaseTask != nil || cardReleaseStopped {
-            cardReleaseTask?.cancel()
-            cardReleaseTask = nil
+            stopCardRelease()
             cardReleaseStopped = false
             cardSpaceHeld = false
         }
@@ -520,7 +518,7 @@ final class PanelController {
         relayout(animationDuration: Self.cardReleaseTime)
     }
 
-    /// Stop an in-flight release where it is, then resume it on mouse-up.
+    /// Stop an in-flight release where it is. After a press, mouse-up resumes it.
     private func stopCardRelease() {
         guard cardReleaseTask != nil else { return }
         cardReleaseTask?.cancel()
@@ -649,8 +647,8 @@ final class PanelController {
         guard !cardShown else { return }
         cardCloseTask?.cancel()
         cardCloseTask = nil
-        cardReleaseTask?.cancel()
-        cardReleaseTask = nil
+        // Or the bar would go on moving, over the new card.
+        stopCardRelease()
         cardReleaseStopped = false
         card = newestCard
         if !cardPanel.isVisible {
