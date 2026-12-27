@@ -53,9 +53,33 @@ public struct AppIndex: Sendable {
         "browser": "safari",
     ]
 
+    /// Said for whichever browser the person uses. Safari, by the aliases, only
+    /// when macOS names no other.
+    static let browserWords: Set<String> = [
+        "browser", "web browser", "default browser", "브라우저", "navigateur", "navegador",
+        "przeglądarka", "przeglądarkę", "przeglądarki", "przegladarka", "przegladarke", "przegladarki",
+    ]
+
+    /// The bundle id of the app macOS opens web links with.
+    private let defaultBrowser: String?
+
+    private static func systemBrowser() -> String? {
+        guard let link = URL(string: "https://example.com"),
+              let app = NSWorkspace.shared.urlForApplication(toOpen: link) else { return nil }
+        return Bundle(url: app)?.bundleIdentifier
+    }
+
+    /// The person's browser, when "browser" is all that was said.
+    private func browser(for query: String) -> AppRef? {
+        guard AppIndex.browserWords.contains(query), let defaultBrowser else { return nil }
+        return apps.first { $0.bundleId == defaultBrowser }
+    }
+
     /// Build the index. `scanDirs`/`running` exist for tests; `nil` uses the
-    /// defaults (scan directories + NSWorkspace running applications).
-    public init(scanDirs: [URL]? = nil, running: [AppRef]? = nil) {
+    /// defaults (scan directories + NSWorkspace running applications), and
+    /// only then is the default browser asked of macOS.
+    public init(scanDirs: [URL]? = nil, running: [AppRef]? = nil, defaultBrowser: String? = nil) {
+        self.defaultBrowser = defaultBrowser ?? (scanDirs == nil && running == nil ? AppIndex.systemBrowser() : nil)
         var byBundle: [String: AppRef] = [:]
         let dirs = scanDirs ?? AppIndex.defaultScanDirs
         if let cached = AppIndex.loadCached(dirs: dirs) {
@@ -187,8 +211,17 @@ public struct AppIndex: Sendable {
     /// Extensions and XPC services run as processes of their own, but have no
     /// window to open: "Trackpad (System Settings)", or the
     /// "ThemeWidgetControlViewService" of an app that is open.
-    static func isHelper(_ bundleURL: URL?) -> Bool {
-        ["appex", "xpc"].contains(bundleURL?.pathExtension ?? "")
+    ///
+    /// An app can also keep helper apps inside its own bundle that run under
+    /// its name without a Dock icon (a browser's "Browser Helper.app" is
+    /// called like the browser). With the app open its name would mean two
+    /// apps, and "open" would not know which. An app with a Dock icon inside
+    /// another one (Xcode's Simulator) is an app of its own.
+    static func isHelper(_ bundleURL: URL?, inDock: Bool = true) -> Bool {
+        guard let bundleURL else { return false }
+        if ["appex", "xpc"].contains(bundleURL.pathExtension) { return true }
+        let inside = bundleURL.deletingLastPathComponent().pathComponents.contains { $0.hasSuffix(".app") }
+        return inside && !inDock
     }
 
     private static func runningApplications() -> [AppRef] {
@@ -196,8 +229,9 @@ public struct AppIndex: Sendable {
         var seen: Set<String> = []
         for application in NSWorkspace.shared.runningApplications {
             guard let bundleId = application.bundleIdentifier, !seen.contains(bundleId) else { continue }
+            // Before the id counts as seen: a helper can share it with its app.
+            if isHelper(application.bundleURL, inDock: application.activationPolicy == .regular) { continue }
             seen.insert(bundleId)
-            if isHelper(application.bundleURL) { continue }
             let name = application.localizedName ?? URL(fileURLWithPath: application.bundleURL?.path ?? "")
                 .deletingPathExtension().lastPathComponent
             result.append(AppRef(bundleId: bundleId, name: name, url: application.bundleURL?.path))
@@ -217,6 +251,7 @@ public struct AppIndex: Sendable {
         // "the" alone is no name, though it starts "The Unarchiver".
         guard !query.isEmpty, !["my", "the", "an", "a"].contains(query) else { return .none }
         let queryWords = AppIndex.spaced(query)
+        if let browser = browser(for: query) { return .found(browser) }
         if let alias = AppIndex.aliases[query], !alias.isEmpty, alias != query {
             // Aliases resolve through the normal exact-match path.
             return resolve(alias)
@@ -319,6 +354,14 @@ public struct AppIndex: Sendable {
             || localNames[app.bundleId]?.contains { AppIndex.joined($0) == key } == true
     }
 
+    /// True when the name is an app's in another language or a nickname, and no
+    /// app calls itself that.
+    func isOnlyTranslated(_ name: String) -> Bool {
+        let key = AppIndex.joined(name)
+        return AppIndex.aliases[name] == nil && apps.contains { isCalled($0, key) }
+            && !apps.contains { AppIndex.joined($0.name) == key }
+    }
+
     /// `resolve` for a name with something attached: a particle, or
     /// what it is ("aside browser").
     /// Without the word for what it is, only a whole name counts: "the new
@@ -385,6 +428,7 @@ public struct AppIndex: Sendable {
     /// Unlike `resolve`, the start of a name is not enough.
     func named(_ raw: String) -> AppRef? {
         let query = raw.trimmingCharacters(in: .whitespaces).lowercased()
+        if let browser = browser(for: query) { return browser }
         let key = AppIndex.joined(AppIndex.aliases[query] ?? query)
         // Two Korean syllables can be a name, two letters are not.
         guard key.count >= 3 || (key.count == 2 && !key.utf8.contains { $0 < 0x80 }) else { return nil }
