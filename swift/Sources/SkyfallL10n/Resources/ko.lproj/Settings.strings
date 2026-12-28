@@ -148,11 +148,11 @@
 "tab.privacy" = "개인정보";
 "tab.voice" = "음성";
 "voice.apple" = "Apple SpeechAnalyzer";
-"voice.apple.detail" = "앱 이름에 가장 정확함 · 이 Mac에서 처리, 추가 모델 없음";
+"voice.apple.detail" = "한국어 음성에 권장 · 아래 ‘언어’에서 한국어 선택 · 이 Mac에서 처리, 추가 모델 없음";
 "voice.engine" = "음성 인식 엔진";
 "voice.input" = "음성 입력";
 "voice.parakeet" = "Parakeet TDT 0.6B int8";
-"voice.parakeet.detail" = "권장 · 일반 명령에 가장 정확함, 다운로드 필요";
+"voice.parakeet.detail" = "영어 명령에 가장 정확함, 다운로드 필요 · 한국어를 지원하지 않으므로 한국어로 말하려면 Apple SpeechAnalyzer 선택";
 "voice.qwen3ASR" = "Qwen3-ASR 0.6B int8";
 "voice.qwen3ASR.detail" = "중국어(표준어), 영어, 두 언어를 섞은 말 · 다운로드 필요";
 "voice.replies" = "답변";
@@ -377,9 +377,9 @@
 "listening.ignored" = "무시함";
 "listening.name" = "“Skyfall”만 말해도 반응";
 "listening.name.detail" = "“hey” 없이 “Skyfall, open Safari”라고 해도 됩니다. Skyfall에 관해 이야기할 때도 반응할 수 있습니다.";
-"listening.note" = "‘중지’라고 말하거나 질문에 ‘네’, ‘아니요’로 답할 때는 호출어가 필요 없습니다. 호출어를 듣기 위해 마이크는 계속 켜져 있습니다. 말한 내용은 이 Mac 밖으로 나가지 않으며 저장되지 않습니다.";
-"listening.open" = "사파리 열어 줘";
-"listening.openByKey" = "⌥Space + “사파리 열어 줘”";
+"listening.note" = "“Stop”이라고 말하거나 질문에 “yes”, “no”로 답할 때는 호출어가 필요 없습니다. 호출어를 듣기 위해 마이크는 계속 켜져 있습니다. 말한 내용은 이 Mac 밖으로 나가지 않으며 저장되지 않습니다.";
+"listening.open" = "Open Safari";
+"listening.openByKey" = "⌥Space + “Open Safari”";
 "listening.openByName" = "Skyfall, open Safari";
 "listening.openByPhrase" = "Hey Skyfall, open Safari";
 "listening.opens" = "Safari를 엽니다";
