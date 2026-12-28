@@ -35,6 +35,9 @@
 - **Fix:** a scroll goes to the window you work in, not to a small helper window of the same app.
 - **Fix:** clicks open projects in IntelliJ IDEA and work in other apps that ignored them,
   and a visible row of a list gets a real mouse click.
+- **More commands Skyfall won't type:** a download that is saved and then run, text decoded
+  with `base64` and run, shell commands inside `osascript`, `find … -delete`, and `diskutil`
+  commands that erase a disk.
 - **Open and quit apps in Chinese:** "打开微信", "切换到 Safari", "退出微信".
 - **Fix:** Chinese labels with an icon beside them are found in apps that draw their own controls.
 
