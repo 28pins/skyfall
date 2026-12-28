@@ -44,7 +44,7 @@ public func isDeniedTypedText(_ text: String) -> Bool {
     let needles = ["sudo ", "rm -rf", "rm -fr", ":(){", ":() {", "mkfs", "dd if="]
     if needles.contains(where: { shell.contains($0) }) { return true }
     return forcesRecursiveRemoval(shell) || findsAndDeletes(shell) || erasesDisk(shell)
-        || runsDownload(shell) || runsSavedDownload(shell) || runsDecoded(shell)
+        || runsDownload(shell) || runsSavedFile(shell) || runsDecoded(shell)
         || shell.contains("osascript") && shell.contains("do shell script")
 }
 
@@ -69,11 +69,11 @@ private func erasesDisk(_ shell: String) -> Bool {
 }
 
 /// The commands of a script as words, without what only leads up to one:
-/// "env X=1 bash y" is `bash y`.
+/// "env X=1 bash y" and "(bash y" are `bash y`.
 private func commands(in shell: String) -> [[String]] {
     shell.split(whereSeparator: { ";|&\n`".contains($0) }).compactMap { command in
-        let words = command.split(separator: " ").map(String.init)
-            .drop { ["env", "command", "exec", "nohup", "time", "then", "do", "(", "{"].contains($0) || $0.contains("=") }
+        let words = command.drop { " (".contains($0) }.split(separator: " ").map(String.init)
+            .drop { ["env", "command", "exec", "nohup", "time", "then", "do", "{"].contains($0) || $0.contains("=") }
         return words.isEmpty ? nil : Array(words)
     }
 }
@@ -121,40 +121,63 @@ private func runsDownload(_ shell: String) -> Bool {
     }
 }
 
-/// A download that is saved and then run: `curl … -o x && sh x`,
-/// `wget …/x.sh; chmod +x x.sh; ./x.sh`.
-private func runsSavedDownload(_ shell: String) -> Bool {
-    /// "x.sh" for `./x.sh`, `"/tmp/x.sh"` and `https://a.b/x.sh?c=d`.
-    func fileName(_ word: String) -> String {
-        let path = word.trimmingCharacters(in: CharacterSet(charactersIn: "\"'()"))
-        return String((path.split(separator: "?").first ?? "").split(separator: "/").last ?? "")
+/// A download or decoded text that is saved and then run: `curl … -o x && sh x`,
+/// `wget …/x.sh; chmod +x x.sh; ./x.sh`, `base64 -d y > x; sh x`.
+private func runsSavedFile(_ shell: String) -> Bool {
+    /// "tmp", "x.sh" for `"/tmp/x.sh"`, "x.sh" for `./x.sh`, `~/x.sh` and
+    /// `https://a.b/x.sh?c=d`.
+    func path(_ word: String) -> [String] {
+        let plain = word.filter { !"\"'()".contains($0) }
+        let parts = (plain.split(separator: "?").first ?? "").split(separator: "/").map(String.init)
+        if plain.contains("://") { return parts.suffix(1) }
+        return parts.filter { ![".", "..", "~"].contains($0) && !$0.hasPrefix("$") }
     }
-    var saved: Set<String> = []
-    // "2>&1" and "&>" are no end of a command.
-    let plain = shell.replacingOccurrences(of: "[0-9]?>&[0-9]", with: " ", options: .regularExpression)
+    /// By file name. Two paths are one file when the shorter one ends the
+    /// other: there may be a `cd` in between.
+    var saved: [String: Set<[String]>] = [:]
+    func save(_ word: String) {
+        let file = path(word)
+        if let name = file.last { saved[name, default: []].insert(file) }
+    }
+    func isSaved(_ word: String) -> Bool {
+        let file = path(word)
+        return file.last.flatMap { saved[$0] }?.contains { other in
+            let count = min(file.count, other.count)
+            return file.suffix(count) == other.suffix(count)
+        } ?? false
+    }
+    // "2>&1" and "&>" are no end of a command, nor is "&" in a quoted address.
+    let plain = shell.replacingOccurrences(of: "([\"'][a-z]+://[^\"'\\s?]*)\\?[^\"'\\s]*", with: "$1", options: .regularExpression)
+        .replacingOccurrences(of: "[0-9]?>&[0-9]", with: " ", options: .regularExpression)
         .replacingOccurrences(of: "&>", with: ">")
         .replacingOccurrences(of: "[0-9]?>+ ?", with: " > ", options: .regularExpression)
     for words in commands(in: plain) {
         let name = commandName(words[0])
-        if ["curl", "wget"].contains(name) {
-            let toFile = name == "curl" ? ["-o", "--output"] : ["-o", "--output-document"]
+        let decodes = ["base64", "openssl"].contains(name) && words.contains { commandName($0) == "base64" }
+            && words.contains { ["-d", "--decode"].contains($0) }
+        if ["curl", "wget"].contains(name) || decodes {
+            let toFile = name == "wget" ? "--output-document" : "--output"
+            var savesAddress = name == "wget" || words.contains("--remote-name")
             for (index, word) in words.enumerated().dropFirst() {
                 let next = index + 1 < words.count ? words[index + 1] : ""
-                // Lowercased, `-O` is `-o`: what follows is a file or the address.
-                if word == ">" || toFile.contains(word) || word.hasPrefix("-") && !word.hasPrefix("--") && word.hasSuffix("o") {
-                    saved.insert(fileName(next))
-                } else if let equals = word.firstIndex(of: "="), toFile.contains(String(word[..<equals])) {
-                    saved.insert(fileName(String(word[word.index(after: equals)...])))
-                } else if word.contains("://"), name == "wget" || words.contains("--remote-name") {
-                    saved.insert(fileName(word))
+                if word == ">" || word == toFile {
+                    save(next)
+                } else if word.hasPrefix(toFile + "=") {
+                    save(String(word.dropFirst(toFile.count + 1)))
+                } else if word.hasPrefix("-"), !word.hasPrefix("--"), let o = word.firstIndex(of: "o") {
+                    // Lowercased, `-O` is `-o`: what follows is a file or the
+                    // address. In `-ox` it is "x", in `-OL` another flag.
+                    let attached = String(word[word.index(after: o)...])
+                    save(attached.isEmpty ? next : attached)
+                    if !attached.isEmpty { savesAddress = true }
                 }
             }
-            saved.remove("")
+            if savesAddress { words.filter { $0.contains("://") }.forEach(save) }
         } else if !saved.isEmpty {
             // `./x`, or the first thing `bash -e x` or `bash < x` is given that is no flag.
-            if words[0].contains("/"), saved.contains(fileName(words[0])) { return true }
+            if words[0].contains("/"), isSaved(words[0]) { return true }
             if interpreters.union(["source", "."]).contains(name.isEmpty ? words[0] : name),
-               let script = words.dropFirst().first(where: { !$0.hasPrefix("-") && $0 != "<" }), saved.contains(fileName(script)) {
+               let script = words.dropFirst().first(where: { !$0.hasPrefix("-") && $0 != "<" }), isSaved(script) {
                 return true
             }
         }
