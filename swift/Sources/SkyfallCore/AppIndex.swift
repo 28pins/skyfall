@@ -62,6 +62,7 @@ public struct AppIndex: Sendable {
         "my texts": "messages",
         "my text": "messages",
         "browser": "safari",
+        "企微": "企业微信",
     ]
 
     /// Said for whichever browser the person uses. Safari, by the aliases, only

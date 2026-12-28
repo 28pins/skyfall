@@ -4240,7 +4240,10 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             // invoked from a detached task, and activating off the main
             // thread is flaky and can silently fail to switch apps.
             let activate: @Sendable () async -> Bool = {
-                await MainActor.run { running.activate(options: [.activateAllWindows]) }
+                await MainActor.run {
+                    if running.isHidden { running.unhide() }
+                    return running.activate(options: [.activateAllWindows])
+                }
             }
             if !reopen, await activate() {
                 return LiveOpenedApp(ok: true, pid: running.processIdentifier, message: "activated")
@@ -4254,22 +4257,27 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             {
                 let configuration = NSWorkspace.OpenConfiguration()
                 configuration.activates = true
-                do {
-                    let launched = try await NSWorkspace.shared.openApplication(
-                        at: url, configuration: configuration
-                    )
-                    return LiveOpenedApp(
-                        ok: true, pid: launched.processIdentifier, message: "activated"
-                    )
-                } catch {
-                    // Fall through to AppKit activation below.
+                // It returns the running app without throwing even when the
+                // activation never lands, so only the front app decides.
+                try? await NSWorkspace.shared.openApplication(at: url, configuration: configuration)
+            }
+            if !(await activate()) {
+                // The reopen may have made it front already.
+                if Self.isFront(running) {
+                    return LiveOpenedApp(ok: true, pid: running.processIdentifier, message: "activated")
                 }
             }
-            let ok = await activate()
+            // Activation is asynchronous; give it a moment to land.
+            for _ in 0..<20 {
+                if Self.isFront(running) {
+                    return LiveOpenedApp(ok: true, pid: running.processIdentifier, message: "activated")
+                }
+                try? await Task.sleep(nanoseconds: 50_000_000)
+            }
             return LiveOpenedApp(
-                ok: ok,
+                ok: false,
                 pid: running.processIdentifier,
-                message: ok ? "activated" : "could not activate"
+                message: "could not activate"
             )
         }
         let configuration = NSWorkspace.OpenConfiguration()
@@ -4289,6 +4297,10 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             return LiveOpenedApp(ok: ok, message: ok ? "opened" : "could not open \(app.name)")
         }
         return LiveOpenedApp(ok: false, message: "could not find \(app.name)")
+    }
+
+    private static func isFront(_ app: NSRunningApplication) -> Bool {
+        NSWorkspace.shared.frontmostApplication?.processIdentifier == app.processIdentifier
     }
 
     private func logLiveAction(
