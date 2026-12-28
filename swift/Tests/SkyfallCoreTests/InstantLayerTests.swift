@@ -383,6 +383,19 @@ struct AppIndexTests {
         #expect(index.resolve("unarchiver").singleApp?.name == "The Unarchiver")
     }
 
+    @Test("A plural finds the app, a longer word that only begins like it does not")
+    func pluralsNameTheApp() {
+        let index = AppIndex(scanDirs: [], running: [
+            AppRef(bundleId: "com.fake.backup", name: "Time Machine", url: nil),
+            AppRef(bundleId: "com.fake.map", name: "Map Viewer", url: nil),
+            AppRef(bundleId: "com.fake.box", name: "Box Drive", url: nil),
+        ])
+        for word in ["timer", "the timer", "timers", "timed"] { #expect(index.resolve(word) == .none, "\(word)") }
+        #expect(index.resolve("time").singleApp?.name == "Time Machine")
+        #expect(index.resolve("maps").singleApp?.name == "Map Viewer")
+        #expect(index.resolve("boxes").singleApp?.name == "Box Drive")
+    }
+
     @Test("Helpers that run inside other apps are not apps to open")
     func helpersAreNotApps() {
         #expect(AppIndex.isHelper(URL(fileURLWithPath: "/System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/ThemeWidgetControlViewService.xpc")))
