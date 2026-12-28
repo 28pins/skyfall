@@ -4255,7 +4255,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             return LiveOpenedApp(
                 ok: false,
                 pid: running.processIdentifier,
-                message: "could not bring \(app.name) to the front"
+                message: "could not activate"
             )
         }
         let configuration = NSWorkspace.OpenConfiguration()
