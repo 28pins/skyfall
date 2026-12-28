@@ -243,7 +243,7 @@ import Testing
         #expect(!harness.postedAnything())
     }
 
-    @Test("A blocked app is not opened either")
+    @Test("A blocked app still opens, but is not typed in")
     func blockedOpen() async throws {
         let harness = try makeHarness()
         let opened = FrontAppBox(pid: 0, name: "")
@@ -255,8 +255,9 @@ import Testing
         harness.driver.setActingPolicy(.neverAsk)
         harness.driver.submitRequest("open Safari and type hello")
         try await harness.collector.waitUntil { $0.lastResponse() != nil }
-        #expect(opened.current.pid != 7)
+        #expect(opened.current.pid == 7)
         #expect(!harness.postedAnything())
+        #expect(harness.collector.all.lastResponse() == .cancelled)
     }
 
     @Test("Blocking takes an app off the allowed list, and it asks again once unblocked")

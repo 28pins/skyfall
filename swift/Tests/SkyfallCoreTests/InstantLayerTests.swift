@@ -90,6 +90,24 @@ struct GrammarTests {
         #expect(parseRequest("scroll down and do the dishes") == nil)
     }
 
+    @Test("Chinese compound requests open an app and a site")
+    func chineseCompound() {
+        #expect(parseRequest("打开 Google 官网")
+            == .single(.openURL(url: "https://www.google.com", browser: nil)))
+        #expect(parseRequest("打开 google.com")
+            == .single(.openURL(url: "https://google.com", browser: nil)))
+        #expect(parseRequest("打开 ego lite 并打开 Google 官网")
+            == .compound([
+                .open(names: ["ego lite"]),
+                .openURL(url: "https://www.google.com", browser: nil),
+            ]))
+        #expect(parseRequest("打开 ego lite，打开 Google 官网")
+            == .compound([
+                .open(names: ["ego lite"]),
+                .openURL(url: "https://www.google.com", browser: nil),
+            ]))
+    }
+
     @Test func openListKeepsTheRemainder() {
         // Name tokens split on " and " / ",": the remainder keeps its words.
         #expect(parseRequest("open calculator and add 2 and 2") == .openList(names: ["calculator", "add 2", "2"]))

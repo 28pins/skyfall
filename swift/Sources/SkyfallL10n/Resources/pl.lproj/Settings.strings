@@ -165,7 +165,7 @@
 "actions.add" = "Dodaj aplikację…";
 "actions.block" = "Nigdy nie działaj w";
 "actions.blocked" = "Nigdy nie działaj w";
-"actions.blocked.detail" = "Skyfall nigdy nie otwiera tych aplikacji, nie klika ani nie pisze w nich, niezależnie od wyboru powyżej. Nadal może je odczytać, aby odpowiedzieć na pytanie.";
+"actions.blocked.detail" = "Skyfall nigdy nie klika ani nie pisze w tych aplikacjach, niezależnie od wyboru powyżej. Nadal może je otwierać i odczytywać, aby odpowiedzieć na pytanie.";
 "actions.choose" = "Wybierz z Aplikacji…";
 "actions.stopBlocking" = "Przestań blokować: %@";
 "corrections.add" = "Dodaj poprawkę";

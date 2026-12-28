@@ -165,7 +165,7 @@
 "actions.add" = "Add App…";
 "actions.block" = "Never Act In";
 "actions.blocked" = "Never act in";
-"actions.blocked.detail" = "Skyfall never opens these apps, clicks or types in them, whatever is chosen above. It can still read them to answer a question.";
+"actions.blocked.detail" = "Skyfall never clicks or types in these apps, whatever is chosen above. It can still open them and read them to answer a question.";
 "actions.choose" = "Choose from Applications…";
 "actions.stopBlocking" = "Stop blocking %@";
 "corrections.add" = "Add Correction";

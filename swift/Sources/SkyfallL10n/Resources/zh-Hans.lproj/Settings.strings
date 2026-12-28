@@ -165,7 +165,7 @@
 "actions.add" = "添加 App…";
 "actions.block" = "禁止操作";
 "actions.blocked" = "禁止在以下 App 中操作";
-"actions.blocked.detail" = "无论上方如何设置，Skyfall 都不会打开这些 App，也不会在其中点按或键入。它仍可读取其中的内容来回答问题。";
+"actions.blocked.detail" = "无论上方如何设置，Skyfall 都不会在这些 App 中点击或键入。它仍可打开这些 App，或读取其中的内容来回答问题。";
 "actions.choose" = "从“应用程序”中选取…";
 "actions.stopBlocking" = "解除对 %@ 的限制";
 "corrections.add" = "添加纠正";
