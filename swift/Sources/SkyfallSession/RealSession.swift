@@ -3314,14 +3314,6 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
 
     /// Why this step must not run: its app is one Skyfall never acts in.
     private func blockedReason(_ action: PlannedAction, expectedName: String, expectedPid: Int32) -> String? {
-        switch action {
-        case .open, .openURL:
-            // Opening an app or a page is not acting in it; anything that
-            // clicks, types, scrolls or presses keys there is still blocked.
-            return nil
-        default:
-            break
-        }
         guard let app = permissionApp(for: action, expectedName: expectedName, expectedPid: expectedPid),
             liveSettings.isBlocked(bundleId: app.bundleId, name: app.name)
         else { return nil }
