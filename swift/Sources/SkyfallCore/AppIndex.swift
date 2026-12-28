@@ -300,9 +300,9 @@ public struct AppIndex: Sendable {
                 beginning.append(app)
             } else if queryWords.count == 1, let queryWord = queryWords.first, queryWord.count >= 3 {
                 for nameWord in nameWords where nameWord.count >= 3 {
-                    // "maps" finds Map, but "appearance" is not the App Store.
-                    if nameWord.hasPrefix(queryWord)
-                        || (queryWord.hasPrefix(nameWord) && queryWord.count - nameWord.count <= 2) {
+                    // "maps" finds Map, but "appearance" is not the App Store
+                    // and "timer" is not Time Machine.
+                    if nameWord.hasPrefix(queryWord) || [nameWord + "s", nameWord + "es"].contains(queryWord) {
                         partial.append(app)
                         break
                     }

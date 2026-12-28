@@ -347,6 +347,29 @@ final class RouteTestModel: Model, @unchecked Sendable {
         }
     }
 
+    @Test("Class 2: a request that names no app clicks the control the model is sure of, else asks which app")
+    func noAppNamedLooksAtTheScreen() throws {
+        let model = RouteTestModel()
+        model.routeDecision = RouteDecision(route: .open, p: 0.95)
+        let button = try searchButtonIndex()
+        model.decideResult = ModelDecision(index: button, p: 0.95)
+        let clicked = try run(task: "learn piano", tree: "safari_tree.txt", front: safari, model: model)
+        guard case .click? = clicked.actions.first else {
+            Issue.record("expected a click, got \(clicked.actions)")
+            return
+        }
+        #expect(clicked.route == "click")
+        // Not sure of it, or nothing fits: the question stays.
+        for pick in [ModelDecision(index: button, p: 0.5), ModelDecision(index: nil, p: 0.95)] {
+            model.decideResult = pick
+            let asked = try run(task: "learn piano", tree: "safari_tree.txt", front: safari, model: model)
+            guard case .ask("Which app did you mean?")? = asked.actions.first else {
+                Issue.record("expected the question, got \(asked.actions)")
+                continue
+            }
+        }
+    }
+
     @Test("Class 2: the display request's object tolerates dictation punctuation and 'show me X'")
     func displayTargetShowMe() {
         #expect(displayTarget("Show me Google Event") == "Google Event")

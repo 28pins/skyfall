@@ -2202,6 +2202,16 @@ func routeTurn(
                     note: note, timings: &timings, frontApp: frontApp, totalStarted: totalStarted
                 )
             }
+            // "Learn piano" names no app, but may name a control on the screen.
+            // Only one the model is sure of: a guessed point is not.
+            var here = args
+            here.noVision = true
+            let found = try routeTurn(
+                .click, model, args: here, elements: elements,
+                modelElements: modelElements, phrase: phrase, summary: summary,
+                note: note, timings: &timings, frontApp: frontApp, totalStarted: totalStarted
+            )
+            if case .click? = found.actions.first { return found }
             return ask("Which app did you mean?")
         }
         var names = openNameTokens(rest)
