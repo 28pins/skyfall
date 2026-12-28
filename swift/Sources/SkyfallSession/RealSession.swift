@@ -3541,7 +3541,8 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             var treeBefore: [Element]?
             do {
                 (action, treeBefore) = try await verifyLiveAction(
-                    action, active: active, expectedName: expectedName,
+                    action, control: approved ? RequiredControl.confirmed(action) : nil,
+                    active: active, expectedName: expectedName,
                     expectedPid: expectedPid, generation: generation
                 )
             } catch let error as LiveVerifyError {
@@ -3811,7 +3812,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     /// was checked on. A target (or its app) that is not there yet gets
     /// `targetWaitMs` to appear; a target that merely moved is followed.
     private func verifyLiveAction(
-        _ action: PlannedAction, active: ActiveRequest,
+        _ action: PlannedAction, control: RequiredControl?, active: ActiveRequest,
         expectedName: String, expectedPid: Int32, generation: Int
     ) async throws -> (action: PlannedAction, tree: [Element]?) {
         func checkInterrupted() throws {
@@ -3847,6 +3848,11 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 // The walk takes time: the app must still be in front.
                 if !liveFrontAppMatches(expectedName: expectedName, expectedPid: expectedPid) {
                     failure = "the front app changed"
+                } else if let control {
+                    guard let current = control.recheck(target, in: elements) else {
+                        throw LiveVerifyError.failed("the requested control changed")
+                    }
+                    return (action.retargeted(to: current), elements)
                 } else if target.menu != nil {
                     // Not in the tree: the menus say whether it is still there.
                     let same = menuCommands(pid: pid_t(expectedPid)).filter { $0.enabled && $0.isSameCommand(as: target) }
