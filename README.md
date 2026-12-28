@@ -18,6 +18,7 @@
 <p align="center">
   <a href="https://trendshift.io/repositories/427780"><img src="https://trendshift.io/api/badge/trendshift/repositories/427780/daily" alt="PycKamil/skyfall on Trendshift" width="250" height="55"></a>
   <a href="https://trendshift.io/repositories/427780"><img src="https://trendshift.io/api/badge/trendshift/repositories/427780/daily?language=Swift" alt="PycKamil/skyfall on Trendshift, Swift" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/427780"><img src="https://trendshift.io/api/badge/trendshift/repositories/427780/weekly?language=Swift" alt="PycKamil/skyfall on Trendshift, Swift, weekly" width="250" height="55"></a>
 </p>
 
 <p align="center">
