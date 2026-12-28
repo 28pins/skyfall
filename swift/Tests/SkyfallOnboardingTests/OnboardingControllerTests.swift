@@ -604,9 +604,9 @@ final class OnboardingControllerTests: XCTestCase {
     }
 
     func testPeelListenIsUsedAndRemovedWithoutTouchingParakeet() throws {
-        let artifacts = sharedVoiceArtifacts() + ["encoder.int8.onnx", "tokens.txt"].map {
-            artifact(id: "peel-\($0)", group: "peellisten", dest: "voice/peel-listen-1-71mb/\($0)")
-        }
+        let artifacts = sharedVoiceArtifacts() + [
+            artifact(id: "peel", group: "peellisten", dest: "voice", archive: "peel-listen-1-71mb.tar.bz2"),
+        ]
         let subject = try controller(artifacts)
         let parakeet = try XCTUnwrap(subject.packages.first { $0.kind == .voice })
         let peel = try XCTUnwrap(subject.packages.first { $0.kind == .peelListen })
