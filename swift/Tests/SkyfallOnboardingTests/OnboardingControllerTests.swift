@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import SkyfallOnboarding
+import SkyfallSession
 import XCTest
 
 // ---------------------------------------------------------------------------
@@ -611,6 +612,8 @@ final class OnboardingControllerTests: XCTestCase {
         let peel = try XCTUnwrap(subject.packages.first { $0.kind == .peelListen })
         for item in peel.artifacts { try installFake(item, manager: subject.manager) }
         XCTAssertEqual(subject.status(of: peel), .installed)
+        // Settings offers only these.
+        XCTAssertEqual(VoiceEngineKind.allCases.filter(subject.isReady), [.peelListen, .appleSpeechAnalyzer])
         XCTAssertEqual(subject.usableSpeechEngine(insteadOf: .parakeet), .peelListen)
 
         for item in parakeet.artifacts { try installFake(item, manager: subject.manager) }
