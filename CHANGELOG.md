@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Korean:** Settings › General › Interface Language has Korean. Skyfall follows macOS
+  there, so on a Mac in Korean it is on from the start.
 - **Fix:** Hold-to-talk captures Option-Space and releases the microphone when you let go,
   without typing a space into the app you are using.
 - **"Ignore sound from this Mac" works with any microphone:** until now it did nothing with a
