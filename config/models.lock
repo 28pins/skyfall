@@ -94,3 +94,46 @@ license: Apache-2.0
 license_url: https://github.com/QwenLM/Qwen3-ASR/blob/main/LICENSE
 gated: false
 archive: sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.tar.bz2
+
+# Optional English speech engine. Pinned to one Hugging Face revision, like the
+# language model.
+[peellisten]
+id: peel-listen-1-71mb-encoder
+name: Peel Listen 1 (71 MB, encoder)
+dest: voice/peel-listen-1-71mb/encoder.int8.onnx
+url: https://huggingface.co/BananaPeelLabs/peel-listen-1/resolve/53107e98fa259856a11193e615781767f2d0a968/71mb/encoder.int8.onnx
+sha256: 1d4aebf88769c32a29b0c57a27b66cb6e857b2816a42543f44715a92bb903299
+bytes: 69150050
+license: Apache-2.0
+license_url: https://huggingface.co/BananaPeelLabs/peel-listen-1/blob/53107e98fa259856a11193e615781767f2d0a968/LICENSE
+gated: false
+
+id: peel-listen-1-71mb-decoder
+name: Peel Listen 1 (71 MB, decoder)
+dest: voice/peel-listen-1-71mb/decoder.int8.onnx
+url: https://huggingface.co/BananaPeelLabs/peel-listen-1/resolve/53107e98fa259856a11193e615781767f2d0a968/71mb/decoder.int8.onnx
+sha256: f563130651337cc46c051b1610feca10c546efe0831d4a9e4add25b896543baa
+bytes: 1317934
+license: Apache-2.0
+license_url: https://huggingface.co/BananaPeelLabs/peel-listen-1/blob/53107e98fa259856a11193e615781767f2d0a968/LICENSE
+gated: false
+
+id: peel-listen-1-71mb-joiner
+name: Peel Listen 1 (71 MB, joiner)
+dest: voice/peel-listen-1-71mb/joiner.int8.onnx
+url: https://huggingface.co/BananaPeelLabs/peel-listen-1/resolve/53107e98fa259856a11193e615781767f2d0a968/71mb/joiner.int8.onnx
+sha256: 7aa80a0f34fc9892ced0786ca352e479462386dba265788535a198fa718b2cb7
+bytes: 261395
+license: Apache-2.0
+license_url: https://huggingface.co/BananaPeelLabs/peel-listen-1/blob/53107e98fa259856a11193e615781767f2d0a968/LICENSE
+gated: false
+
+id: peel-listen-1-71mb-tokens
+name: Peel Listen 1 (71 MB, tokens)
+dest: voice/peel-listen-1-71mb/tokens.txt
+url: https://huggingface.co/BananaPeelLabs/peel-listen-1/resolve/53107e98fa259856a11193e615781767f2d0a968/71mb/tokens.txt
+sha256: a238b7a0fa67aa6be998ca13dd129d69c50639970583e32232dd149e5448210a
+bytes: 5180
+license: Apache-2.0
+license_url: https://huggingface.co/BananaPeelLabs/peel-listen-1/blob/53107e98fa259856a11193e615781767f2d0a968/LICENSE
+gated: false

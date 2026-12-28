@@ -63,6 +63,9 @@
 "voice.qwen3ASR.title" = "Qwen3-ASR 0.6B";
 "voice.qwen3ASR.detail" = "Mandarin, English and mixed speech · %@";
 "voice.qwen3ASR.included" = "Included with Qwen3-ASR";
+"voice.peelListen.title" = "Peel Listen 1";
+"voice.peelListen.detail" = "English only · small and fast · %@";
+"voice.peelListen.included" = "Included with Peel Listen";
 "voice.apple.title" = "Apple SpeechAnalyzer";
 "voice.apple.detail" = "On-device Apple speech recognition · no model download";
 "voice.skip.title" = "Skip voice for now";

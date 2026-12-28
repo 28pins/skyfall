@@ -63,6 +63,9 @@
 "voice.qwen3ASR.title" = "Qwen3-ASR 0.6B";
 "voice.qwen3ASR.detail" = "중국어(표준어), 영어, 두 언어를 섞은 말 · %@";
 "voice.qwen3ASR.included" = "Qwen3-ASR에 포함됨";
+"voice.peelListen.title" = "Peel Listen 1";
+"voice.peelListen.detail" = "영어 전용 · 작고 빠름 · %@";
+"voice.peelListen.included" = "Peel Listen에 포함됨";
 "voice.apple.title" = "Apple SpeechAnalyzer";
 "voice.apple.detail" = "한국어 음성에 권장 · 설정에서 음성 언어를 한국어로 선택 · 모델 다운로드 없음";
 "voice.skip.title" = "지금은 음성 건너뛰기";

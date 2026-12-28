@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Peel Listen speech engine (optional, English only):** a 71 MB model that uses less memory
+  than Parakeet, is faster, and did better on short commands in noise in our tests. Choose it
+  in Settings › Voice or during setup. Parakeet stays the default.
 - **Korean:** Settings › General › Interface Language has Korean. Skyfall follows macOS
   there, so on a Mac in Korean it is on from the start.
 - **Fix:** Hold-to-talk captures Option-Space and releases the microphone when you let go,

@@ -12,7 +12,7 @@ import SkyfallSession
 
 /// Files that are downloaded and removed together.
 public struct ModelPackage: Identifiable, Equatable, Sendable {
-    public enum Kind: String, Sendable { case language, voice, qwen3ASR, tts }
+    public enum Kind: String, Sendable { case language, voice, qwen3ASR, peelListen, tts }
 
     public var kind: Kind
     public var artifacts: [ModelArtifact]
@@ -40,12 +40,13 @@ extension OnboardingController {
             ModelPackage(kind: .language, artifacts: lock.model),
             ModelPackage(kind: .voice, artifacts: lock.voice),
             ModelPackage(kind: .qwen3ASR, artifacts: lock.qwen3ASRStack),
+            ModelPackage(kind: .peelListen, artifacts: lock.peelListenStack),
             ModelPackage(kind: .tts, artifacts: lock.tts),
         ].filter { !$0.artifacts.isEmpty }
     }
 
     /// Artifact IDs shared across more than one package (for example the
-    /// sherpa-onnx runtime and Silero VAD shared by Parakeet and Qwen3-ASR).
+    /// sherpa-onnx runtime and Silero VAD shared by the speech models).
     var sharedArtifactIDs: Set<String> {
         var counts: [String: Int] = [:]
         for package in packages {
@@ -109,6 +110,7 @@ extension OnboardingController {
             let kind: ModelPackage.Kind? = switch engine {
             case .parakeet: .voice
             case .qwen3ASR: .qwen3ASR
+            case .peelListen: .peelListen
             case .appleSpeechAnalyzer: nil
             }
             return packages.first { $0.kind == kind }

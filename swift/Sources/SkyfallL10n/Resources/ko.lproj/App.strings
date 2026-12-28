@@ -26,6 +26,7 @@
 "voice.runtime" = "음성 인식 런타임";
 "voice.parakeet" = "Parakeet 음성 모델";
 "voice.qwen3ASR" = "Qwen3-ASR 음성 모델";
+"voice.peelListen" = "Peel Listen 음성 모델";
 "voice.detector" = "음성 감지기";
 "voice.missing" = "음성 꺼짐: %@ 설치 안 됨. 설정 › 모델에서 다운로드하세요";
 "voice.microphone" = "마이크";

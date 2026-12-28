@@ -728,6 +728,7 @@ private struct SettingsPane: View {
         switch kind {
         case .parakeet: "voice.parakeet"
         case .qwen3ASR: "voice.qwen3ASR"
+        case .peelListen: "voice.peelListen"
         case .appleSpeechAnalyzer: "voice.apple"
         }
     }
@@ -736,6 +737,7 @@ private struct SettingsPane: View {
         switch kind {
         case .parakeet: "voice.parakeet.detail"
         case .qwen3ASR: "voice.qwen3ASR.detail"
+        case .peelListen: "voice.peelListen.detail"
         case .appleSpeechAnalyzer: "voice.apple.detail"
         }
     }
@@ -1097,6 +1099,7 @@ private struct ModelsSections: View {
         case .language: "models.gemma"
         case .voice: "models.parakeet"
         case .qwen3ASR: "models.qwen3"
+        case .peelListen: "models.peel"
         case .tts: "models.kokoro"
         }
         return l10n.string(key, table: .settings)

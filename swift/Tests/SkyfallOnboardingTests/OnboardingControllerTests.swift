@@ -602,6 +602,24 @@ final class OnboardingControllerTests: XCTestCase {
         XCTAssertEqual(subject.status(of: parakeetPkg), .notInstalled)
     }
 
+    func testPeelListenIsUsedAndRemovedWithoutTouchingParakeet() throws {
+        let artifacts = sharedVoiceArtifacts() + ["encoder.int8.onnx", "tokens.txt"].map {
+            artifact(id: "peel-\($0)", group: "peellisten", dest: "voice/peel-listen-1-71mb/\($0)")
+        }
+        let subject = try controller(artifacts)
+        let parakeet = try XCTUnwrap(subject.packages.first { $0.kind == .voice })
+        let peel = try XCTUnwrap(subject.packages.first { $0.kind == .peelListen })
+        for item in peel.artifacts { try installFake(item, manager: subject.manager) }
+        XCTAssertEqual(subject.status(of: peel), .installed)
+        XCTAssertEqual(subject.usableSpeechEngine(insteadOf: .parakeet), .peelListen)
+
+        for item in parakeet.artifacts { try installFake(item, manager: subject.manager) }
+        _ = subject.remove(peel)
+        XCTAssertEqual(subject.status(of: peel), .notInstalled)
+        XCTAssertEqual(subject.status(of: parakeet), .installed)
+        XCTAssertEqual(subject.usableSpeechEngine(insteadOf: .peelListen), .parakeet)
+    }
+
     /// The shared files are part of both packages, but only the one that was
     /// started may say that it downloads.
     func testDownloadingOnePackageLeavesItsSiblingAlone() async throws {

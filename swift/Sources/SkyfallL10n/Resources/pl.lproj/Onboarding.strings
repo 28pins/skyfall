@@ -63,6 +63,9 @@
 "voice.qwen3ASR.title" = "Qwen3-ASR 0.6B";
 "voice.qwen3ASR.detail" = "Mandaryński, angielski i mowa mieszana · %@";
 "voice.qwen3ASR.included" = "W zestawie z Qwen3-ASR";
+"voice.peelListen.title" = "Peel Listen 1";
+"voice.peelListen.detail" = "Tylko angielski · mały i szybki · %@";
+"voice.peelListen.included" = "W zestawie z Peel Listen";
 "voice.apple.title" = "Apple SpeechAnalyzer";
 "voice.apple.detail" = "Rozpoznawanie mowy Apple na urządzeniu · bez pobierania modelu";
 "voice.skip.title" = "Na razie pomiń głos";

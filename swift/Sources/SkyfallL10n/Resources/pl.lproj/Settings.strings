@@ -77,6 +77,9 @@
 "models.qwen3" = "Qwen3-ASR 0.6B";
 "models.qwen3ASR" = "Wielojęzyczny model mowy";
 "models.qwen3ASR.detail" = "Dla rozpoznawania mowy Qwen3-ASR (mandaryński, angielski i mowa mieszana).";
+"models.peel" = "Peel Listen 1";
+"models.peelListen" = "Angielski model mowy";
+"models.peelListen.detail" = "Dla rozpoznawania mowy Peel Listen (tylko angielski).";
 "models.pause" = "Wstrzymaj";
 "models.pause.label" = "Wstrzymaj pobieranie: %@";
 "models.paused" = "Wstrzymano · %@ z %@";
@@ -89,6 +92,7 @@
 "models.remove.tts" = "Odpowiedzi będzie czytać głos systemowy. Aby odzyskać ten model, trzeba pobrać %@.";
 "models.remove.voice" = "Rozpoznawanie mowy Parakeet przestanie działać. Aby je odzyskać, trzeba pobrać %@.";
 "models.remove.qwen3ASR" = "Rozpoznawanie mowy Qwen3-ASR przestanie działać. Aby je odzyskać, trzeba pobrać %@.";
+"models.remove.peelListen" = "Rozpoznawanie mowy Peel Listen przestanie działać. Aby je odzyskać, trzeba pobrać %@.";
 "models.resume" = "Wznów";
 "models.resume.label" = "Wznów pobieranie: %@";
 "models.retrying" = "Utracono połączenie, ponawianie…";
@@ -155,6 +159,8 @@
 "voice.parakeet.detail" = "Zalecane · najlepsze do ogólnych poleceń, wymaga pobrania";
 "voice.qwen3ASR" = "Qwen3-ASR 0.6B int8";
 "voice.qwen3ASR.detail" = "Mandaryński, angielski i mowa mieszana · wymaga pobrania";
+"voice.peelListen" = "Peel Listen 1 int8";
+"voice.peelListen.detail" = "Tylko angielski · mały i szybki, wymaga pobrania";
 "voice.replies" = "Odpowiedzi";
 "voice.speak" = "Czytaj odpowiedzi";
 "voice.speak.detail" = "Skyfall czyta swoje odpowiedzi na głos.";
@@ -241,6 +247,7 @@
 "voice.language" = "Język";
 "voice.language.apple" = "Tylko dla Apple SpeechAnalyzer.";
 "voice.language.qwen3ASR" = "Qwen3-ASR automatycznie rozpoznaje mandaryński, angielski i mowę mieszaną.";
+"voice.language.peelListen" = "Peel Listen rozumie tylko angielski.";
 "voice.language.detail" = "Za pierwszym razem macOS pobiera język. Wykrywanie ryzykownych przycisków w Skyfall zna angielski, koreański, chiński, hiszpański, polski i francuski, a natychmiastowe polecenia – angielski, hiszpański, polski i trochę koreański.";
 "voice.level" = "Poziom wejściowy";
 "voice.off" = "Nie słucha";

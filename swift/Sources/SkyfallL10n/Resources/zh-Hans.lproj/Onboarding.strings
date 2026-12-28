@@ -63,6 +63,9 @@
 "voice.qwen3ASR.title" = "Qwen3-ASR 0.6B";
 "voice.qwen3ASR.detail" = "支持中英文及混说 · %@";
 "voice.qwen3ASR.included" = "Qwen3-ASR 包含以下文件";
+"voice.peelListen.title" = "Peel Listen 1";
+"voice.peelListen.detail" = "仅支持英语 · 体积小、速度快 · %@";
+"voice.peelListen.included" = "Peel Listen 包含以下文件";
 "voice.apple.title" = "Apple SpeechAnalyzer";
 "voice.apple.detail" = "Apple 设备端语音识别 · 无需下载模型";
 "voice.skip.title" = "暂不使用语音";

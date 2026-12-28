@@ -77,6 +77,9 @@
 "models.qwen3" = "Qwen3-ASR 0.6B";
 "models.qwen3ASR" = "Multilingual voice model";
 "models.qwen3ASR.detail" = "For the Qwen3-ASR speech engine (Mandarin, English and mixed speech).";
+"models.peel" = "Peel Listen 1";
+"models.peelListen" = "English voice model";
+"models.peelListen.detail" = "For the Peel Listen speech engine (English only).";
 "models.pause" = "Pause";
 "models.pause.label" = "Pause the %@ download";
 "models.paused" = "Paused · %@ of %@";
@@ -89,6 +92,7 @@
 "models.remove.tts" = "Replies will use the system voice. Getting it back is a %@ download.";
 "models.remove.voice" = "Parakeet speech recognition stops working. Getting it back is a %@ download.";
 "models.remove.qwen3ASR" = "Qwen3-ASR speech recognition stops working. Getting it back is a %@ download.";
+"models.remove.peelListen" = "Peel Listen speech recognition stops working. Getting it back is a %@ download.";
 "models.resume" = "Resume";
 "models.resume.label" = "Resume the %@ download";
 "models.retrying" = "Connection lost, retrying…";
@@ -155,6 +159,8 @@
 "voice.parakeet.detail" = "Recommended · best at general commands, needs a download";
 "voice.qwen3ASR" = "Qwen3-ASR 0.6B int8";
 "voice.qwen3ASR.detail" = "Mandarin, English and mixed speech · needs a download";
+"voice.peelListen" = "Peel Listen 1 int8";
+"voice.peelListen.detail" = "English only · small and fast, needs a download";
 "voice.replies" = "Replies";
 "voice.speak" = "Speak replies";
 "voice.speak.detail" = "Skyfall reads its answers out loud.";
@@ -241,6 +247,7 @@
 "voice.language" = "Language";
 "voice.language.apple" = "Only for Apple SpeechAnalyzer.";
 "voice.language.qwen3ASR" = "Qwen3-ASR detects Mandarin, English and mixed speech automatically.";
+"voice.language.peelListen" = "Peel Listen understands English only.";
 "voice.language.detail" = "macOS downloads a language the first time. Skyfall's check for risky buttons knows English, Korean, Chinese, Spanish, Polish and French; its instant commands know English, Spanish, Polish and a little Korean.";
 "voice.level" = "Input level";
 "voice.off" = "Not listening";
