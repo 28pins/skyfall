@@ -7,7 +7,7 @@
   in Settings › Voice or during setup. Parakeet stays the default.
 - **Settings › Models has a view for each kind of model:** the language model, speech
   recognition and spoken replies. Speech engines are one list, where you download one and
-  change to it.
+  change to it. Setup and Settings now say which languages Parakeet understands.
 - **Fix:** Settings › Voice no longer lets you choose a speech engine whose model is not
   downloaded, which ended in an error.
 - **Korean:** Settings › General › Interface Language has Korean. Skyfall follows macOS

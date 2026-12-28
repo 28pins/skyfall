@@ -59,7 +59,7 @@
 "download.detail" = "모델은 이 Mac에서 실행됩니다. 다운로드한 파일은 사용하기 전에 SHA-256으로 검증합니다.";
 "voice.title" = "음성 인식";
 "voice.parakeet.title" = "Parakeet";
-"voice.parakeet.detail" = "영어 음성에 권장 · 한국어를 지원하지 않으므로 한국어로 말하려면 Apple SpeechAnalyzer 선택 · %@";
+"voice.parakeet.detail" = "영어, 스페인어, 독일어, 프랑스어, 폴란드어 등 유럽 언어 25개 · 한국어를 지원하지 않으므로 한국어로 말하려면 Apple SpeechAnalyzer 선택 · %@";
 "voice.qwen3ASR.title" = "Qwen3-ASR 0.6B";
 "voice.qwen3ASR.detail" = "중국어(표준어), 영어, 두 언어를 섞은 말 · %@";
 "voice.qwen3ASR.included" = "Qwen3-ASR에 포함됨";

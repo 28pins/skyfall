@@ -59,6 +59,7 @@
 "models.kokoro" = "Kokoro v1.1-zh";
 "models.language" = "Language model";
 "models.language.detail" = "Understands your requests. Skyfall needs it.";
+"models.languages" = "Supported languages";
 "models.lessThanMinute" = "less than a minute left";
 "models.license" = "License";
 "models.license.label" = "%@: %@";
@@ -158,7 +159,7 @@
 "voice.engine.more" = "More engines";
 "voice.engine.get.label" = "Get more speech engines in Models";
 "voice.input" = "Voice input";
-"voice.parakeet.detail" = "Recommended · best at general commands";
+"voice.parakeet.detail" = "Recommended · 25 European languages, including English, Spanish, German, French and Polish";
 "voice.qwen3ASR.detail" = "Mandarin, English and mixed speech";
 "voice.peelListen.detail" = "English only · small and fast";
 "voice.replies" = "Replies";
@@ -245,7 +246,7 @@
 "voice.disconnected" = "Not connected";
 "voice.disconnected.detail" = "Not connected. Skyfall uses the system default until it is back.";
 "voice.language" = "Language";
-"voice.language.apple" = "Only for Apple SpeechAnalyzer.";
+"voice.language.parakeet" = "Parakeet detects the language by itself. It does not understand Chinese, Japanese or Korean.";
 "voice.language.qwen3ASR" = "Qwen3-ASR detects Mandarin, English and mixed speech automatically.";
 "voice.language.peelListen" = "Peel Listen understands English only.";
 "voice.language.detail" = "macOS downloads a language the first time. Skyfall's check for risky buttons knows English, Korean, Chinese, Spanish, Polish and French; its instant commands know English, Spanish, Polish and a little Korean.";

@@ -59,6 +59,7 @@
 "models.kokoro" = "Kokoro v1.1-zh";
 "models.language" = "语言模型";
 "models.language.detail" = "Skyfall 需要这个模型来理解你的请求。";
+"models.languages" = "支持的语言";
 "models.lessThanMinute" = "剩余不到 1 分钟";
 "models.license" = "许可协议";
 "models.license.label" = "%@ 的许可协议为 %@";
@@ -158,7 +159,7 @@
 "voice.engine.more" = "更多引擎";
 "voice.engine.get.label" = "前往“模型”下载更多语音识别引擎";
 "voice.input" = "语音输入";
-"voice.parakeet.detail" = "最适合英语指令，听不懂中文";
+"voice.parakeet.detail" = "支持 25 种欧洲语言，包括英语、西班牙语、德语、法语和波兰语 · 听不懂中文";
 "voice.qwen3ASR.detail" = "支持中英文及混说";
 "voice.peelListen.detail" = "仅支持英语 · 体积小、速度快";
 "voice.replies" = "回复";
@@ -245,7 +246,7 @@
 "voice.disconnected" = "未连接";
 "voice.disconnected.detail" = "麦克风未连接。重新连接前，Skyfall 会使用系统默认麦克风。";
 "voice.language" = "识别语言";
-"voice.language.apple" = "仅适用于 Apple SpeechAnalyzer。";
+"voice.language.parakeet" = "Parakeet 会自动检测语言，听不懂中文、日语和韩语。";
 "voice.language.qwen3ASR" = "Qwen3-ASR 自动识别中文、英文及中英混说。";
 "voice.language.peelListen" = "Peel Listen 仅支持英语。";
 "voice.language.detail" = "首次使用时，macOS 会下载相应的语言。Skyfall 的高风险按钮检测支持英语、韩语、中文、西班牙语、波兰语和法语；即时指令支持英语、西班牙语、波兰语和少量韩语。";

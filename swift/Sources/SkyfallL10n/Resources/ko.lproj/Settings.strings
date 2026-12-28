@@ -59,6 +59,7 @@
 "models.kokoro" = "Kokoro v1.1-zh";
 "models.language" = "언어 모델";
 "models.language.detail" = "요청을 이해합니다. Skyfall에 꼭 필요합니다.";
+"models.languages" = "지원 언어";
 "models.lessThanMinute" = "1분 미만 남음";
 "models.license" = "라이선스";
 "models.license.label" = "%@: %@";
@@ -152,13 +153,13 @@
 "tab.privacy" = "개인정보";
 "tab.voice" = "음성";
 "voice.apple" = "Apple SpeechAnalyzer";
-"voice.apple.detail" = "한국어 음성에 권장 · 아래 ‘언어’에서 한국어 선택 · 이 Mac에서 처리, 추가 모델 없음";
+"voice.apple.detail" = "한국어 음성에 권장 · ‘음성’ 탭의 ‘언어’에서 한국어 선택 · 이 Mac에서 처리, 추가 모델 없음";
 "voice.engine" = "음성 인식 엔진";
 "voice.engine.missing" = "다운로드되지 않았습니다. 다운로드하기 전에는 음성을 들을 수 없습니다.";
 "voice.engine.more" = "다른 엔진";
 "voice.engine.get.label" = "모델에서 다른 음성 인식 엔진 받기";
 "voice.input" = "음성 입력";
-"voice.parakeet.detail" = "영어 명령에 가장 정확함 · 한국어를 지원하지 않으므로 한국어로 말하려면 Apple SpeechAnalyzer 선택";
+"voice.parakeet.detail" = "영어, 스페인어, 독일어, 프랑스어, 폴란드어 등 유럽 언어 25개 · 한국어를 지원하지 않으므로 한국어로 말하려면 Apple SpeechAnalyzer 선택";
 "voice.qwen3ASR.detail" = "중국어(표준어), 영어, 두 언어를 섞은 말";
 "voice.peelListen.detail" = "영어 전용 · 작고 빠름";
 "voice.replies" = "답변";
@@ -245,7 +246,7 @@
 "voice.disconnected" = "연결 안 됨";
 "voice.disconnected.detail" = "연결되어 있지 않습니다. 다시 연결될 때까지 시스템 기본값을 사용합니다.";
 "voice.language" = "언어";
-"voice.language.apple" = "Apple SpeechAnalyzer에만 적용됩니다.";
+"voice.language.parakeet" = "Parakeet은 언어를 자동으로 감지합니다. 한국어, 중국어, 일본어는 인식하지 못합니다.";
 "voice.language.qwen3ASR" = "Qwen3-ASR은 중국어(표준어), 영어, 두 언어를 섞은 말을 자동으로 감지합니다.";
 "voice.language.peelListen" = "Peel Listen은 영어만 인식합니다.";
 "voice.language.detail" = "언어를 처음 선택하면 macOS가 다운로드합니다. 위험한 버튼 확인은 영어, 한국어, 중국어, 스페인어, 폴란드어, 프랑스어를 지원합니다. 즉시 실행되는 명령은 영어, 스페인어, 폴란드어와 일부 한국어를 지원합니다.";

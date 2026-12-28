@@ -1113,6 +1113,11 @@ private struct ModelsSections: View {
                     .disabled(state.isDownloading)
                 Divider()
             }
+            if package.kind == .voice {
+                Menu(l10n.string("models.languages", table: .settings)) {
+                    ForEach(parakeetLanguages, id: \.self) { Text($0) }
+                }
+            }
             licenses(package)
         } label: {
             Image(systemName: "ellipsis.circle")
@@ -1121,6 +1126,16 @@ private struct ModelsSections: View {
         .menuIndicator(.hidden)
         .fixedSize()
         .accessibilityLabel(l10n.format("models.more.label", table: .settings, title(package)))
+    }
+
+    /// What Parakeet TDT 0.6B v3 writes down, by name.
+    private var parakeetLanguages: [String] {
+        [
+            "bg", "hr", "cs", "da", "nl", "en", "et", "fi", "fr", "de", "el", "hu", "it", "lv", "lt", "mt", "pl",
+            "pt", "ro", "ru", "sk", "sl", "es", "sv", "uk",
+        ]
+        .map { l10n.locale.localizedString(forLanguageCode: $0) ?? $0 }
+        .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
     }
 
     @ViewBuilder

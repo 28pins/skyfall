@@ -34,7 +34,7 @@ public enum VoiceEngineKind: String, Sendable, CaseIterable {
 
     public var detail: String {
         switch self {
-        case .parakeet: return "Recommended · best at general commands, needs a download"
+        case .parakeet: return "Recommended · 25 European languages, needs a download"
         case .qwen3ASR: return "Mandarin, English and mixed speech · needs a download"
         case .peelListen: return "English only · small and fast, needs a download"
         case .appleSpeechAnalyzer: return "Best at the names of your apps · on this Mac, no extra model"
