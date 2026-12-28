@@ -61,6 +61,22 @@ import SkyfallCore
         #expect(control.recheck(ok, in: []) == nil)
     }
 
+    @Test func aMatchThatWasThereBeforeIsNoReasonToCancel() throws {
+        let first = Element(id: "A", role: "AXButton", label: "Delete", x: 30, y: 40, width: 60, height: 20, enabled: true)
+        let control = try #require(RequiredControl.confirmed(.click(element: first, x: 60, y: 50)))
+        var second = first
+        second.y += 80
+        var third = first
+        third.y += 160
+        #expect(control.recheck(first, in: [first, second], before: [first, second])?.y == first.y)
+        #expect(control.recheck(second, in: [first, second], before: [first, second])?.y == second.y)
+        // One went, another came: still a new one.
+        #expect(control.recheck(first, in: [first, third], before: [first, second]) == nil)
+        #expect(control.recheck(first, in: [first, second, third], before: [first, second]) == nil)
+        // The chosen one went.
+        #expect(control.recheck(first, in: [second], before: [first, second]) == nil)
+    }
+
     @Test func aNamedFieldMustStillBeUniqueAndSafe() throws {
         let field = Element(id: "A", role: "AXTextField", label: "Search", x: 30, y: 40, width: 60, height: 20, enabled: true)
         let control = try #require(RequiredControl.confirmed(.type(text: "hello", into: field)))

@@ -18,8 +18,9 @@ public enum RequiredControl: Sendable {
     }
 
     /// Finding the original element is not enough if another match appeared
-    /// while the confirmation was on screen.
-    public func recheck(_ target: Element, in elements: [Element]) -> Element? {
+    /// while the confirmation was on screen. One that was there `before`, when
+    /// the question was asked, is no surprise: the person chose between them.
+    public func recheck(_ target: Element, in elements: [Element], before: [Element] = []) -> Element? {
         let matches = elements.filter { element in
             guard element.enabled, element.menu == nil, element.on == nil,
                 element.width > 0, element.height > 0
@@ -31,9 +32,12 @@ public enum RequiredControl: Sendable {
                 return isTextField(element.role) && normalizeLabel(element.label) == name
             }
         }
-        guard matches.count == 1, let current = matches.first,
-            current.label == target.label, current.dialog == target.dialog,
-            case .found = relocateExactly(target, in: matches)
+        let known = [target] + before
+        let hasNewMatch = matches.contains { match in
+            if case .missing = relocateExactly(match, in: known) { true } else { false }
+        }
+        guard !hasNewMatch, case .found(let current) = relocateExactly(target, in: matches),
+            current.label == target.label, current.dialog == target.dialog
         else { return nil }
         if case .namedField = self, isSecretField(current.label) || isSecret(current) { return nil }
         return current

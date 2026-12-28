@@ -65,6 +65,8 @@ final class ActiveRequest: @unchecked Sendable {
     /// the same click separately, before or after.
     var reportedClickMs: Double?
     var approvedIndex: Int?
+    /// What was on screen when the confirmation was asked for.
+    var screenAtConfirm: [Element] = []
     /// The step under way moves the person's own mouse.
     var usesMouse = false
     /// Where the person left the pointer, to put it back there after the
@@ -2745,8 +2747,11 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 return
             }
             if confirms(active), decision.needsConfirmation || cascadeIrreversible {
+                let screen = screenToConfirm(first, expectedPid: target.pid)
+                if checkCancelled() { return }
                 active.withLock {
                     $0.pendingConfirm = true
+                    $0.screenAtConfirm = screen
                     $0.confirmationIrreversible = cascadeIrreversible
                     $0.hardwareProof = nil
                     $0.confirmationGeneration += 1
@@ -3503,8 +3508,17 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                     showsText: showsTypedText(active, app: expectedName, pid: expectedPid)
                 )
                 details.doubt = doubt
+                let screen = screenToConfirm(action, expectedPid: expectedPid)
+                // The walk takes time too.
+                let after = active.withLock {
+                    (paused: $0.paused, cancelled: $0.cancelled.isSet, generation: $0.executionGeneration)
+                }
+                if after.generation != generation { return .superseded }
+                if after.cancelled { return .stopped }
+                if after.paused { return .paused }
                 active.withLock {
                     $0.pendingConfirm = true
+                    $0.screenAtConfirm = screen
                     $0.confirmationIrreversible = irreversible || doubt != nil
                     $0.hardwareProof = nil
                     $0.confirmationGeneration += 1
@@ -3803,6 +3817,14 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         return try defaultScreenProbe.freshTree(frontPid: frontPid, excludePid: ownPid)
     }
 
+    /// The screen a question about `action` is asked on. Empty when the check
+    /// after the yes does not need it, or it cannot be read: any other match
+    /// then counts as new.
+    private func screenToConfirm(_ action: PlannedAction, expectedPid: Int32) -> [Element] {
+        guard RequiredControl.confirmed(action) != nil else { return [] }
+        return (try? freshLiveTree(frontPid: pid_t(expectedPid), expectedPid: expectedPid)) ?? []
+    }
+
     private static func center(_ element: Element) -> (x: Double, y: Double) {
         (element.x + element.width / 2, element.y + element.height / 2)
     }
@@ -3849,7 +3871,8 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 if !liveFrontAppMatches(expectedName: expectedName, expectedPid: expectedPid) {
                     failure = "the front app changed"
                 } else if let control {
-                    guard let current = control.recheck(target, in: elements) else {
+                    let before = active.withLock { $0.screenAtConfirm }
+                    guard let current = control.recheck(target, in: elements, before: before) else {
                         throw LiveVerifyError.failed("the requested control changed")
                     }
                     return (action.retargeted(to: current), elements)
